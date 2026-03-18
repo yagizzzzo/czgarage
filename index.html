@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CZ Tuning — Pickup & Oto Aksesuar Bursa</title>
+  <meta name="description" content="Bursa Küçüksanayi'nde pickup, 4x4 ve offroad aksesuar mağazası.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ── Variables ─────────────────────────────────────────── */
+    :root {
+      --y:    #F5C518;
+      --yd:   #C9A000;
+      --yl:   #FFD84D;
+      --blk:  #080808;
+      --d1:   #0F0F0F;
+      --d2:   #161616;
+      --d3:   #202020;
+      --d4:   #2A2A2A;
+      --gr:   #3C3C3C;
+      --grl:  #808080;
+      --wh:   #EDE9E0;
+      --mud:  #5C3D1E;
+      --rust: #8B3A0F;
+      --grn:  #25D366;
+      --red:  #C0392B;
+      --or:   #D95D00;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--blk);
+      color: var(--wh);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--d1); }
+    ::-webkit-scrollbar-thumb { background: var(--y); border-radius: 2px; }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── Page Loader ───────────────────────────────────────── */
+    #pageLoader {
+      position: fixed; inset: 0; z-index: 99999;
+      background: var(--blk);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px;
+      transition: opacity 0.4s;
+    }
+    #pageLoader .pl-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px; letter-spacing: 6px; color: var(--y);
+    }
+    #pageLoader .pl-bar {
+      width: 160px; height: 3px; background: var(--d3); border-radius: 2px; overflow: hidden;
+    }
+    #pageLoader .pl-bar::after {
+      content: '';
+      display: block; height: 100%; width: 40%;
+      background: var(--y);
+      animation: loading 1s ease-in-out infinite alternate;
+    }
+    @keyframes loading { from { margin-left: -40%; } to { margin-left: 100%; } }
+
+    /* ── Topbar ────────────────────────────────────────────── */
+    .topbar {
+      background: var(--y);
+      color: var(--blk);
+      padding: 7px 0;
+    }
+    .topbar-inner {
+      max-width: 1440px; margin: 0 auto; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 14px; letter-spacing: 0.5px;
+    }
+    .topbar a { color: var(--blk); transition: opacity 0.2s; }
+    .topbar a:hover { opacity: 0.7; }
+    .topbar-left, .topbar-right { display: flex; gap: 24px; align-items: center; }
+    .topbar i { margin-right: 5px; }
+
+    /* ── Header ────────────────────────────────────────────── */
+    header {
+      background: var(--d1);
+      border-bottom: 3px solid var(--y);
+      position: sticky; top: 0; z-index: 900;
+      box-shadow: 0 2px 24px rgba(245,197,24,.12);
+    }
+    .header-inner {
+      max-width: 1440px; margin: 0 auto; padding: 0 24px;
+      height: 78px;
+      display: flex; align-items: center; gap: 20px;
+    }
+
+    /* Logo */
+    .logo { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .logo-hex {
+      width: 54px; height: 54px;
+      background: var(--y);
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 1px; color: var(--blk);
+      flex-shrink: 0;
+    }
+    .logo-words { line-height: 1; }
+    .logo-words .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px; letter-spacing: 4px; color: var(--y);
+      display: block;
+    }
+    .logo-words .tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; letter-spacing: 4px;
+      color: var(--grl); text-transform: uppercase;
+    }
+
+    /* Search */
+    .search-wrap {
+      flex: 1; max-width: 520px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%; padding: 10px 48px 10px 16px;
+      background: var(--d3); border: 2px solid var(--gr);
+      color: var(--wh); border-radius: 3px;
+      font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600;
+      transition: border-color .25s;
+    }
+    .search-wrap input:focus { outline: none; border-color: var(--y); }
+    .search-wrap input::placeholder { color: var(--grl); }
+    .search-wrap button {
+      position: absolute; right: 0; top: 0;
+      width: 46px; height: 100%;
+      background: var(--y); border: none; border-radius: 0 3px 3px 0;
+      color: var(--blk); font-size: 15px; transition: background .2s;
+    }
+    .search-wrap button:hover { background: var(--yd); }
+
+    /* Header actions */
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .wa-header-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--grn); color: #fff;
+      padding: 10px 20px; border-radius: 3px; border: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 15px; letter-spacing: 1px;
+      transition: all .25s; white-space: nowrap;
+    }
+    .wa-header-btn:hover { background: #1aab52; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(37,211,102,.4); }
+    .cart-toggle {
+      position: relative;
+      width: 48px; height: 48px;
+      background: var(--d3); border: 2px solid var(--gr); border-radius: 3px;
+      color: var(--wh); font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .25s;
+    }
+    .cart-toggle:hover { border-color: var(--y); color: var(--y); }
+    .cart-badge {
+      position: absolute; top: -8px; right: -8px;
+      background: var(--y); color: var(--blk);
+      font-size: 11px; font-weight: 800;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Nav ───────────────────────────────────────────────── */
+    nav { background: var(--d2); border-bottom: 1px solid var(--d3); }
+    .nav-inner {
+      max-width: 1440px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: stretch; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-item { position: relative; flex-shrink: 0; }
+    .nav-item > a {
+      display: flex; align-items: center; gap: 6px;
+      padding: 14px 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 14px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--wh); white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all .2s;
+    }
+    .nav-item > a:hover,
+    .nav-item > a.active { color: var(--y); border-bottom-color: var(--y); }
+    .nav-item > a .fa-chevron-down { font-size: 10px; transition: transform .25s; }
+    .nav-item:hover > a .fa-chevron-down { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown {
+      display: none;
+      position: absolute; top: 100%; left: 0;
+      background: var(--d2); border: 1px solid var(--d3);
+      border-top: 3px solid var(--y);
+      min-width: 230px; z-index: 800;
+      box-shadow: 0 12px 40px rgba(0,0,0,.7);
+    }
+    .nav-item:hover .dropdown { display: block; }
+    .dropdown a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 18px;
+      font-size: 14px; font-family: 'Rajdhani', sans-serif; font-weight: 600;
+      border-left: 3px solid transparent;
+      transition: all .15s;
+    }
+    .dropdown a:hover { background: var(--d3); border-left-color: var(--y); color: var(--y); padding-left: 24px; }
+    .dropdown a i { color: var(--y); width: 16px; font-size: 12px; }
+
+    /* ── Hero ──────────────────────────────────────────────── */
+    .hero {
+      position: relative; overflow: hidden;
+      height: clamp(420px, 60vw, 620px);
+    }
+    .hero-slide {
+      position: absolute; inset: 0;
+      display: flex; align-items: center;
+      opacity: 0; transition: opacity .9s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-bg-main {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      background-color: var(--d1);
+      filter: brightness(.35);
+      transition: transform 8s ease;
+    }
+    .hero-slide.active .hero-bg-main { transform: scale(1.04); }
+    /* Diagonal slash overlay */
+    .hero-slash {
+      position: absolute; inset: 0;
+      background: linear-gradient(108deg,
+        rgba(245,197,24,.06) 0%, transparent 50%,
+        rgba(0,0,0,.5) 100%);
+      pointer-events: none;
+    }
+    /* Texture grain */
+    .hero-grain {
+      position: absolute; inset: 0; opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1440px; margin: 0 auto; padding: 0 60px;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--y); color: var(--blk);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 12px; letter-spacing: 5px;
+      padding: 4px 12px; margin-bottom: 14px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(50px, 9vw, 110px);
+      line-height: .92; letter-spacing: 2px;
+      color: var(--wh); margin-bottom: 18px;
+    }
+    .hero h1 em { color: var(--y); font-style: normal; display: block; }
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 600; letter-spacing: 2px;
+      color: var(--grl); text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      font-size: 17px; color: var(--grl);
+      max-width: 500px; line-height: 1.6; margin-bottom: 36px;
+    }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-y {
+      background: var(--y); color: var(--blk);
+      padding: 14px 36px; border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 2px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+      transition: all .25s; display: inline-block;
+    }
+    .btn-y:hover { background: var(--yd); transform: translateX(4px); }
+    .btn-ghost {
+      background: transparent; color: var(--wh);
+      padding: 13px 36px; border: 2px solid rgba(255,255,255,.4);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 2px;
+      transition: all .25s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--y); color: var(--y); }
+
+    /* Slider controls */
+    .slider-dots {
+      position: absolute; bottom: 22px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 10;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      background: rgba(255,255,255,.25);
+      clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+      cursor: pointer; transition: all .25s;
+    }
+    .dot.active { background: var(--y); transform: scale(1.4); }
+    .slider-arrows {
+      position: absolute; inset-y: 0;
+      left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 16px; z-index: 10; pointer-events: none;
+    }
+    .slider-arrows button {
+      pointer-events: all;
+      width: 46px; height: 46px;
+      background: rgba(245,197,24,.12); border: 2px solid var(--y);
+      color: var(--y); font-size: 16px;
+      clip-path: polygon(10% 0%,90% 0%,100% 50%,90% 100%,10% 100%,0% 50%);
+      display: flex; align-items: center; justify-content: center;
+      transition: all .25s;
+    }
+    .slider-arrows button:hover { background: var(--y); color: var(--blk); }
+
+    /* ── Category strip ────────────────────────────────────── */
+    .cat-strip { background: var(--d2); padding: 28px 0; }
+    .cat-strip-inner {
+      max-width: 1440px; margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    .cat-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--d3); border: 2px solid var(--gr);
+      padding: 10px 18px; border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 13px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--wh);
+      transition: all .25s; cursor: pointer;
+    }
+    .cat-chip i { color: var(--y); font-size: 16px; }
+    .cat-chip:hover { border-color: var(--y); color: var(--y); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(245,197,24,.18); }
+    .cat-chip.active { border-color: var(--y); color: var(--y); background: rgba(245,197,24,.08); }
+
+    /* ── Container / section ───────────────────────────────── */
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 70px 0; }
+    .section-head {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 40px;
+    }
+    .section-tag {
+      background: var(--y); color: var(--blk);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 11px; letter-spacing: 3px;
+      padding: 3px 10px; text-transform: uppercase; flex-shrink: 0;
+    }
+    .section-head h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px; letter-spacing: 2px;
+    }
+    .section-head h2 em { color: var(--y); font-style: normal; }
+    .section-line { flex: 1; height: 2px; background: linear-gradient(to right, var(--y), transparent); }
+
+    /* ── Vehicle selector ──────────────────────────────────── */
+    .vs-box {
+      background: linear-gradient(135deg, rgba(92,61,30,.6) 0%, var(--d2) 100%);
+      border: 1px solid var(--mud); border-radius: 4px;
+      padding: 36px 40px; position: relative; overflow: hidden;
+      margin-bottom: 64px;
+    }
+    .vs-box::after {
+      content: '4×4';
+      position: absolute; right: -10px; bottom: -30px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 160px; color: rgba(245,197,24,.035);
+      letter-spacing: -4px; pointer-events: none; line-height: 1;
+    }
+    .vs-box h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px; letter-spacing: 2px; color: var(--y); margin-bottom: 6px;
+    }
+    .vs-box p { color: var(--grl); font-size: 15px; margin-bottom: 22px; }
+    .vs-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+    .vs-select {
+      flex: 1; min-width: 140px;
+      background: var(--d2); border: 2px solid var(--gr);
+      color: var(--wh); padding: 12px 38px 12px 14px;
+      font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600;
+      transition: border-color .2s; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23F5C518' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+    }
+    .vs-select:focus { outline: none; border-color: var(--y); }
+    .vs-select option { background: var(--d3); }
+    .vs-btn {
+      background: var(--y); color: var(--blk); border: none;
+      padding: 12px 26px; flex-shrink: 0;
+      font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 2px;
+      display: flex; align-items: center; gap: 8px; transition: background .2s;
+    }
+    .vs-btn:hover { background: var(--yd); }
+
+    /* ── Product grid ──────────────────────────────────────── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: var(--d2); border: 1px solid var(--d3);
+      border-radius: 3px; overflow: hidden;
+      transition: all .3s; position: relative;
+    }
+    .product-card:hover {
+      border-color: var(--y);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(245,197,24,.18);
+    }
+    .p-badge {
+      position: absolute; top: 12px; left: 0; z-index: 5;
+      background: var(--y); color: var(--blk);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 11px; letter-spacing: 2px;
+      padding: 3px 10px; text-transform: uppercase;
+    }
+    .p-badge.new  { background: var(--or); color: #fff; }
+    .p-badge.sale { background: var(--red); color: #fff; }
+    .p-badge.best { background: #27AE60; color: #fff; }
+
+    .p-img {
+      height: 220px; overflow: hidden;
+      background: var(--d3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 56px; color: var(--gr);
+    }
+    .p-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .product-card:hover .p-img img { transform: scale(1.07); }
+
+    .p-info { padding: 16px; }
+    .p-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; letter-spacing: 3px; color: var(--y);
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .p-name { font-weight: 700; font-size: 16px; line-height: 1.3; margin-bottom: 6px; }
+    .p-compat {
+      font-size: 13px; color: var(--grl);
+      display: flex; align-items: center; gap: 5px; margin-bottom: 10px;
+    }
+    .p-compat i { color: var(--y); font-size: 11px; }
+    .p-desc { font-size: 13px; color: var(--grl); line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .p-footer {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--d3);
+      gap: 8px;
+    }
+    .p-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px; color: var(--y); letter-spacing: 1px; line-height: 1;
+    }
+    .p-old {
+      display: block; font-size: 13px; color: var(--grl);
+      text-decoration: line-through;
+      font-family: 'Rajdhani', sans-serif; font-weight: 400; letter-spacing: 0;
+    }
+    .add-btn {
+      background: var(--y); color: var(--blk); border: none;
+      padding: 9px 16px; flex-shrink: 0;
+      font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 1px;
+      clip-path: polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+      transition: background .2s; display: flex; align-items: center; gap: 6px;
+    }
+    .add-btn:hover { background: var(--yd); }
+
+    /* ── Services ──────────────────────────────────────────── */
+    .services-section { background: var(--d2); padding: 70px 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--d3); border-left: 4px solid var(--y);
+      padding: 30px 24px; border-radius: 2px;
+      transition: transform .3s;
+    }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-icon {
+      width: 52px; height: 52px; margin-bottom: 16px;
+      background: rgba(245,197,24,.1);
+      clip-path: polygon(10% 0%,90% 0%,100% 50%,90% 100%,10% 100%,0% 50%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: var(--y);
+    }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 20px; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .service-card p { font-size: 14px; color: var(--grl); line-height: 1.6; }
+
+    /* ── Features strip ────────────────────────────────────── */
+    .features-strip { background: var(--blk); padding: 50px 0; }
+    .features-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .feature-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--d2); border-left: 4px solid var(--y);
+      padding: 20px;
+    }
+    .feature-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: rgba(245,197,24,.1);
+      clip-path: polygon(10% 0%,90% 0%,100% 50%,90% 100%,10% 100%,0% 50%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: var(--y);
+    }
+    .feature-text h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 15px;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px;
+    }
+    .feature-text p { font-size: 13px; color: var(--grl); }
+
+    /* ── Brands scroller ───────────────────────────────────── */
+    .brands-strip { background: var(--d2); padding: 36px 0; overflow: hidden; }
+    .brands-label {
+      text-align: center; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; letter-spacing: 6px;
+      color: var(--grl); margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .brands-track {
+      display: flex; gap: 0; width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .brand-item {
+      padding: 0 32px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 3px;
+      color: var(--gr); border-left: 1px solid var(--d3);
+      transition: color .2s; white-space: nowrap;
+    }
+
+    /* ── About banner ──────────────────────────────────────── */
+    .about-banner {
+      text-align: center; padding: 80px 24px;
+      background: linear-gradient(to right, var(--d2), rgba(92,61,30,.4));
+      border-top: 3px solid var(--y); border-bottom: 3px solid var(--y);
+      position: relative; overflow: hidden;
+    }
+    .about-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 15px,
+        rgba(245,197,24,.015) 15px, rgba(245,197,24,.015) 30px
+      );
+    }
+    .about-inner { position: relative; max-width: 720px; margin: 0 auto; }
+    .about-inner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px,6vw,60px); letter-spacing: 3px; margin-bottom: 16px;
+    }
+    .about-inner h2 em { color: var(--y); font-style: normal; }
+    .about-inner p { font-size: 16px; color: var(--grl); line-height: 1.7; margin-bottom: 32px; }
+
+    /* ── Cart ──────────────────────────────────────────────── */
+    .cart-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.75); z-index: 1000; backdrop-filter: blur(4px);
+    }
+    .cart-overlay.open { display: block; }
+    .cart-panel {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 420px; max-width: 100vw;
+      background: var(--d2); border-left: 3px solid var(--y);
+      z-index: 1001; transform: translateX(100%);
+      transition: transform .4s cubic-bezier(.25,.8,.25,1);
+      display: flex; flex-direction: column;
+    }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-head {
+      padding: 18px 22px; border-bottom: 2px solid var(--d3);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-head h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 2px; color: var(--y);
+    }
+    .cart-close-btn {
+      background: none; border: 2px solid var(--gr);
+      color: var(--wh); width: 36px; height: 36px;
+      font-size: 15px; transition: all .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cart-close-btn:hover { border-color: var(--y); color: var(--y); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 22px; }
+    .cart-item {
+      display: flex; gap: 12px; padding: 14px 0;
+      border-bottom: 1px solid var(--d3); align-items: center;
+    }
+    .cart-item-img {
+      width: 68px; height: 68px; flex-shrink: 0;
+      background: var(--d3); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: var(--gr);
+    }
+    .cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+    .cart-item-price { color: var(--y); font-family: 'Bebas Neue', sans-serif; font-size: 17px; }
+    .cart-item-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-btn {
+      width: 24px; height: 24px;
+      background: var(--d3); border: 1px solid var(--gr);
+      color: var(--wh); font-size: 14px; transition: all .15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qty-btn:hover { background: var(--y); color: var(--blk); border-color: var(--y); }
+    .qty-num { font-weight: 700; min-width: 22px; text-align: center; font-size: 14px; }
+    .cart-item-del { background: none; border: none; color: var(--grl); font-size: 14px; padding: 4px; transition: color .2s; }
+    .cart-item-del:hover { color: var(--red); }
+    .cart-foot {
+      padding: 18px 22px; border-top: 2px solid var(--d3);
+      background: var(--d1);
+    }
+    .cart-total-row {
+      display: flex; justify-content: space-between;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 1px; margin-bottom: 14px;
+    }
+    .cart-total-row .amt { color: var(--y); }
+    .checkout-main {
+      width: 100%; background: var(--y); color: var(--blk); border: none;
+      padding: 15px; margin-bottom: 8px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 3px;
+      transition: background .2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .checkout-main:hover { background: var(--yd); }
+    .checkout-wa-btn {
+      width: 100%; background: var(--grn); color: #fff; border: none;
+      padding: 11px; font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px; letter-spacing: 2px; transition: background .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .checkout-wa-btn:hover { background: #1aab52; }
+    .empty-cart { text-align: center; padding: 60px 20px; color: var(--grl); }
+    .empty-cart i { font-size: 48px; margin-bottom: 14px; display: block; color: var(--gr); }
+
+    /* Cart notif */
+    #cartNotif {
+      position: fixed; bottom: 100px; right: 28px;
+      background: var(--y); color: var(--blk);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 15px; letter-spacing: 1px;
+      padding: 10px 18px; z-index: 2000;
+      transform: translateY(20px); opacity: 0;
+      transition: all .3s; pointer-events: none;
+      max-width: 280px;
+    }
+    #cartNotif.show { transform: translateY(0); opacity: 1; }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    footer { background: var(--d1); border-top: 3px solid var(--y); }
+    .footer-top {
+      max-width: 1440px; margin: 0 auto; padding: 60px 24px 44px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 44px;
+    }
+    .footer-brand .logo { margin-bottom: 18px; }
+    .footer-brand > p { font-size: 14px; color: var(--grl); line-height: 1.7; margin-bottom: 20px; }
+    .socials { display: flex; gap: 10px; }
+    .social-a {
+      width: 38px; height: 38px;
+      background: var(--d3); border: 1px solid var(--gr);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: var(--wh);
+      clip-path: polygon(10% 0%,90% 0%,100% 50%,90% 100%,10% 100%,0% 50%);
+      transition: all .2s;
+    }
+    .social-a:hover { background: var(--y); color: var(--blk); border-color: var(--y); }
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 2px; color: var(--y);
+      margin-bottom: 16px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--d3);
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 9px; }
+    .footer-col ul li a {
+      font-size: 14px; color: var(--grl);
+      display: flex; align-items: center; gap: 7px; transition: color .2s;
+    }
+    .footer-col ul li a::before { content: '▶'; font-size: 8px; color: var(--y); flex-shrink: 0; }
+    .footer-col ul li a:hover { color: var(--y); }
+    .contact-row {
+      display: flex; gap: 10px; margin-bottom: 14px; align-items: flex-start;
+    }
+    .contact-row i { color: var(--y); font-size: 15px; margin-top: 1px; width: 18px; flex-shrink: 0; }
+    .contact-row span, .contact-row a { font-size: 14px; color: var(--grl); line-height: 1.5; }
+    .contact-row a { color: var(--y); }
+    .contact-row a:hover { text-decoration: underline; }
+    .footer-bottom {
+      background: var(--d2); border-top: 1px solid var(--d3);
+      text-align: center; padding: 14px 24px;
+      font-size: 13px; color: var(--grl);
+    }
+    .footer-bottom em { color: var(--y); font-style: normal; }
+
+    /* ── Floating WA ───────────────────────────────────────── */
+    .float-wa {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--grn); color: #fff;
+      font-size: 28px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      z-index: 800; transition: all .3s;
+      animation: wa-pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes wa-pulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+      50% { box-shadow: 0 4px 40px rgba(37,211,102,.8), 0 0 0 12px rgba(37,211,102,.1); }
+    }
+    .float-wa:hover { transform: scale(1.12); background: #1aab52; }
+    .float-wa-tip {
+      position: fixed; bottom: 98px; right: 28px;
+      background: var(--d2); border: 1px solid var(--grn); color: var(--wh);
+      padding: 7px 14px; font-size: 13px; font-weight: 700;
+      border-radius: 3px; white-space: nowrap; z-index: 799;
+      opacity: 0; transform: translateY(8px);
+      transition: all .25s; pointer-events: none;
+    }
+    .float-wa:hover ~ .float-wa-tip { opacity: 1; transform: translateY(0); }
+
+    /* ── Mobile nav toggle ─────────────────────────────────── */
+    .mob-menu-btn {
+      display: none;
+      background: none; border: 2px solid var(--gr);
+      color: var(--wh); width: 46px; height: 46px;
+      font-size: 18px; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      .search-wrap { display: none; }
+      .logo-words .tagline { display: none; }
+    }
+    @media (max-width: 680px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .topbar-right { display: none; }
+      .hero-content { padding: 0 24px; }
+      .hero h1 { font-size: 46px; }
+      .hero-desc { display: none; }
+      .vs-box { padding: 24px 20px; }
+      .cart-panel { width: 100%; }
+      .wa-header-btn span { display: none; }
+      .wa-header-btn { padding: 10px 14px; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 36px; }
+      .btn-y, .btn-ghost { padding: 12px 24px; font-size: 16px; }
+      .section { padding: 50px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Page Loader ─────────────────────────────────────────── -->
+<div id="pageLoader">
+  <div class="pl-logo">CZ TUNING</div>
+  <div class="pl-bar"></div>
+</div>
+
+<!-- ── Topbar ──────────────────────────────────────────────── -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span><i class="fas fa-map-marker-alt"></i><span class="js-address">Küçüksanayi / Bursa</span></span>
+      <a href="tel:05380681983" class="js-phone"><i class="fas fa-phone"></i>0538 068 19 83</a>
+    </div>
+    <div class="topbar-right">
+      <a href="#"><i class="fas fa-truck"></i> Kargo Takip</a>
+      <a href="#"><i class="fas fa-university"></i> Banka Hesapları</a>
+      <a href="#"><i class="fas fa-user"></i> Üye Girişi</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Header ──────────────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-hex">CZ</div>
+      <div class="logo-words">
+        <span class="brand">CZ TUNING</span>
+        <span class="tagline">Pickup &amp; Oto Aksesuar</span>
+      </div>
+    </a>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Ürün, marka veya araç modeli ara…">
+      <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="header-actions">
+      <a href="#" class="wa-header-btn js-wa-link" target="_blank">
+        <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
+      </a>
+      <button class="cart-toggle" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Nav ─────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-item"><a href="/" class="active"><i class="fas fa-home"></i> Ana Sayfa</a></div>
+    <div class="nav-item">
+      <a href="#">Kategoriler <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown">
+        <a href="#" onclick="filterCategory('pickup');return false"><i class="fas fa-truck-monster"></i> Pickup Aksesuarları</a>
+        <a href="#" onclick="filterCategory('offroad');return false"><i class="fas fa-mountain"></i> Off-Road</a>
+        <a href="#" onclick="filterCategory('protection');return false"><i class="fas fa-shield-alt"></i> Koruma Demirleri</a>
+        <a href="#" onclick="filterCategory('lighting');return false"><i class="fas fa-lightbulb"></i> LED &amp; Aydınlatma</a>
+        <a href="#" onclick="filterCategory('wheels');return false"><i class="fas fa-ring"></i> Jant &amp; Lastik</a>
+        <a href="#" onclick="filterCategory('recovery');return false"><i class="fas fa-bolt"></i> Vinç &amp; Kurtarma</a>
+        <a href="#" onclick="filterCategory('exterior');return false"><i class="fas fa-car-side"></i> Dış Aksesuar</a>
+        <a href="#" onclick="filterCategory('interior');return false"><i class="fas fa-couch"></i> İç Aksesuar</a>
+        <a href="#" onclick="filterCategory(null);return false"><i class="fas fa-th"></i> Tümünü Gör</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Pickup <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown">
+        <a href="#"><i class="fas fa-bars"></i> Roll Bar</a>
+        <a href="#"><i class="fas fa-car-side"></i> Yan Basamak</a>
+        <a href="#"><i class="fas fa-anchor"></i> Çeki Demiri</a>
+        <a href="#"><i class="fas fa-shield-alt"></i> Ön Koruma Demiri</a>
+        <a href="#"><i class="fas fa-box"></i> Kasalık Kapak</a>
+        <a href="#"><i class="fas fa-hiking"></i> Snorkel</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a href="#">Off-Road <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown">
+        <a href="#"><i class="fas fa-ring"></i> Jant &amp; Lastik</a>
+        <a href="#"><i class="fas fa-tint"></i> Lift Kit &amp; Yükseltme</a>
+        <a href="#"><i class="fas fa-bolt"></i> Vinç &amp; Kurtarma</a>
+        <a href="#"><i class="fas fa-sun"></i> Led Bar</a>
+      </div>
+    </div>
+    <div class="nav-item"><a href="#services">Hizmetler</a></div>
+    <div class="nav-item"><a href="#contact">İletişim</a></div>
+    <div class="nav-item">
+      <a href="/admin" style="color:var(--y)"><i class="fas fa-lock"></i> Admin Panel</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero Slider ─────────────────────────────────────────── -->
+<div class="hero">
+  <!-- Slide 1 -->
+  <div class="hero-slide active">
+    <div class="hero-bg-main" style="background-image:url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1600&q=75')"></div>
+    <div class="hero-slash"></div><div class="hero-grain"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">CZ Tuning — Bursa</div>
+      <h1 id="heroTitle">PICKUP &amp; OTO<em>AKSESUAR</em></h1>
+      <div class="hero-sub" id="heroSubtitle">Bursa'nın Off-Road Merkezi</div>
+      <p class="hero-desc" id="heroDesc">En sert araziler için tasarlanmış, en güvenilir pickup aksesuarları Bursa'nın kalbinde sizi bekliyor.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-y" id="heroBtnText">Ürünleri İncele</a>
+        <a href="#" class="btn-ghost js-wa-link" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp'tan Sor</a>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 2 -->
+  <div class="hero-slide">
+    <div class="hero-bg-main" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=75')"></div>
+    <div class="hero-slash"></div><div class="hero-grain"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Off-Road Hazırlığı</div>
+      <h1>ARAZI İÇİN<em>HAZIRLA</em></h1>
+      <div class="hero-sub">Roll Bar · Lift Kit · Koruma Demiri</div>
+      <p class="hero-desc">Araçınızı her koşula hazırlayın. Profesyonel montaj ve orijinal ürünlerle.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-y">Keşfet</a>
+        <a href="#contact" class="btn-ghost">Bizi Ziyaret Et</a>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 3 -->
+  <div class="hero-slide">
+    <div class="hero-bg-main" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=75')"></div>
+    <div class="hero-slash"></div><div class="hero-grain"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Özel Teklif</div>
+      <h1>UZMAN<em>EKİBİMİZ</em></h1>
+      <div class="hero-sub">Küçüksanayi · Bursa</div>
+      <p class="hero-desc">Showroomumuzu ziyaret edin ya da WhatsApp'tan anında teklif alın.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn-y js-wa-link" target="_blank">Teklif Al</a>
+        <a href="#contact" class="btn-ghost">Haritada Gör</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-arrows">
+    <button onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="slider-dots">
+    <div class="dot active" onclick="goToSlide(0)"></div>
+    <div class="dot" onclick="goToSlide(1)"></div>
+    <div class="dot" onclick="goToSlide(2)"></div>
+  </div>
+</div>
+
+<!-- ── Category strip ──────────────────────────────────────── -->
+<div class="cat-strip">
+  <div class="cat-strip-inner">
+    <div class="cat-chip" onclick="filterCategory(null)"><i class="fas fa-th"></i> Tümü</div>
+    <div class="cat-chip" onclick="filterCategory('pickup')"><i class="fas fa-truck-monster"></i> Pickup</div>
+    <div class="cat-chip" onclick="filterCategory('offroad')"><i class="fas fa-mountain"></i> Off-Road</div>
+    <div class="cat-chip" onclick="filterCategory('protection')"><i class="fas fa-shield-alt"></i> Koruma</div>
+    <div class="cat-chip" onclick="filterCategory('lighting')"><i class="fas fa-lightbulb"></i> LED</div>
+    <div class="cat-chip" onclick="filterCategory('wheels')"><i class="fas fa-ring"></i> Jant &amp; Lastik</div>
+    <div class="cat-chip" onclick="filterCategory('recovery')"><i class="fas fa-bolt"></i> Vinç</div>
+    <div class="cat-chip" onclick="filterCategory('exterior')"><i class="fas fa-car-side"></i> Dış</div>
+    <div class="cat-chip" onclick="filterCategory('interior')"><i class="fas fa-couch"></i> İç</div>
+  </div>
+</div>
+
+<!-- ── Main content ─────────────────────────────────────────── -->
+<div class="section" id="products">
+  <div class="container">
+
+    <!-- Vehicle selector -->
+    <div class="vs-box">
+      <h3><i class="fas fa-car-side"></i> Aracınıza Göre Ürün Bulun</h3>
+      <p>Marka ve modelinizi seçerek uyumlu ürünleri listeleyin.</p>
+      <div class="vs-form">
+        <select class="vs-select">
+          <option value="">Marka Seçin</option>
+          <option>Ford</option><option>Toyota</option><option>Mitsubishi</option>
+          <option>Nissan</option><option>Isuzu</option><option>Volkswagen</option>
+          <option>Mercedes</option><option>Fiat</option><option>Renault</option>
+          <option>Jeep</option><option>Land Rover</option><option>Dodge</option>
+          <option>GMC</option><option>Chevrolet</option><option>RAM</option>
+        </select>
+        <select class="vs-select">
+          <option value="">Model Seçin</option>
+          <option>Ranger</option><option>Hilux</option><option>L200</option>
+          <option>Navara</option><option>D-Max</option><option>Amarok</option>
+          <option>Wrangler</option><option>Defender</option><option>RAM 1500</option>
+          <option>Silverado</option>
+        </select>
+        <select class="vs-select">
+          <option value="">Yıl Seçin</option>
+          <option>2024</option><option>2023</option><option>2022</option>
+          <option>2021</option><option>2020</option><option>2019</option>
+          <option>2018</option><option>2017</option><option>2016</option>
+          <option>2015 ve öncesi</option>
+        </select>
+        <button class="vs-btn"><i class="fas fa-search"></i> Ürünleri Bul</button>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="section-head">
+      <span class="section-tag">Ürünler</span>
+      <h2>ÖNE ÇIKAN <em>ÜRÜNLER</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Rendered by JS -->
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Services ─────────────────────────────────────────────── -->
+<div class="services-section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Ne Yapıyoruz</span>
+      <h2>HİZMETLERİMİZ</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ── Features strip ──────────────────────────────────────── -->
+<div class="features-strip">
+  <div class="container">
+    <div class="features-inner" id="featuresInner">
+      <!-- Rendered by JS / fallback below -->
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+        <div class="feature-text"><h4>Hızlı Kargo</h4><p>Tüm Türkiye'ye güvenli teslimat</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-tools"></i></div>
+        <div class="feature-text"><h4>Profesyonel Montaj</h4><p>Uzman ekibimizle yerinde montaj</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <div class="feature-text"><h4>7/24 Destek</h4><p>WhatsApp üzerinden anında yanıt</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="feature-text"><h4>Orijinal Ürün</h4><p>%100 orijinal ve garantili ürünler</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-undo"></i></div>
+        <div class="feature-text"><h4>Kolay İade</h4><p>14 gün içinde zahmetsiz iade</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Brands scroller ──────────────────────────────────────── -->
+<div class="brands-strip">
+  <div class="brands-label">Çalıştığımız Markalar</div>
+  <div style="overflow:hidden">
+    <div class="brands-track" id="brandsTrack">
+      <span class="brand-item">ARB</span>
+      <span class="brand-item">BLACK HORSE</span>
+      <span class="brand-item">LUND</span>
+      <span class="brand-item">WESTIN</span>
+      <span class="brand-item">GO RHINO</span>
+      <span class="brand-item">RUGGED RIDGE</span>
+      <span class="brand-item">WARN</span>
+      <span class="brand-item">SMITTYBILT</span>
+      <span class="brand-item">KC HILITES</span>
+      <span class="brand-item">IRON CROSS</span>
+      <span class="brand-item">ARB</span>
+      <span class="brand-item">BLACK HORSE</span>
+      <span class="brand-item">LUND</span>
+      <span class="brand-item">WESTIN</span>
+      <span class="brand-item">GO RHINO</span>
+      <span class="brand-item">RUGGED RIDGE</span>
+      <span class="brand-item">WARN</span>
+      <span class="brand-item">SMITTYBILT</span>
+      <span class="brand-item">KC HILITES</span>
+      <span class="brand-item">IRON CROSS</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── About banner ─────────────────────────────────────────── -->
+<div class="about-banner">
+  <div class="about-inner">
+    <h2 id="aboutTitle">NEDEN <em>CZ TUNING?</em></h2>
+    <p id="aboutText">Bursa Küçüksanayi'nde faaliyet gösteren CZ Tuning olarak, pickup ve 4x4 araçlar için en kaliteli aksesuar ve tuning ürünlerini sunuyoruz. Yılların deneyimi ve uzman kadromuzla aracınızı hem daha güvenli hem de daha güçlü hale getiriyoruz.</p>
+    <a href="#" class="btn-y js-wa-link" target="_blank"><i class="fab fa-whatsapp"></i> Hemen İletişime Geç</a>
+  </div>
+</div>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-hex">CZ</div>
+        <div class="logo-words">
+          <span class="brand">CZ TUNING</span>
+          <span class="tagline">Pickup &amp; Oto Aksesuar</span>
+        </div>
+      </div>
+      <p id="footerText">Pickup, SUV ve 4x4 araçlar için profesyonel aksesuar ve tuning çözümleri. Bursa'dan Türkiye'nin dört bir yanına hizmet veriyoruz.</p>
+      <div class="socials">
+        <a href="#" class="social-a js-insta" style="display:none"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-a js-fb" style="display:none"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-a js-yt" style="display:none"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-a js-wa-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Kategoriler</h4>
+      <ul>
+        <li><a href="#">Pickup Aksesuarları</a></li>
+        <li><a href="#">Off-Road Ürünleri</a></li>
+        <li><a href="#">Koruma Demirleri</a></li>
+        <li><a href="#">LED Aydınlatma</a></li>
+        <li><a href="#">Jant &amp; Lastik</a></li>
+        <li><a href="#">Vinç &amp; Kurtarma</a></li>
+        <li><a href="#">İç Aksesuar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kurumsal</h4>
+      <ul>
+        <li><a href="#">Hakkımızda</a></li>
+        <li><a href="#">Kargo Takip</a></li>
+        <li><a href="#">Banka Hesapları</a></li>
+        <li><a href="#">İade Politikası</a></li>
+        <li><a href="#">Gizlilik Sözleşmesi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>İletişim</h4>
+      <div class="contact-row"><i class="fas fa-map-marker-alt"></i><span class="js-address">Küçüksanayi / Bursa</span></div>
+      <div class="contact-row"><i class="fas fa-phone"></i><a href="tel:05380681983" class="js-phone">0538 068 19 83</a></div>
+      <div class="contact-row"><i class="fab fa-whatsapp"></i><a href="#" class="js-wa-link" target="_blank">WhatsApp ile Yaz</a></div>
+      <div class="contact-row"><i class="fas fa-clock"></i><span class="js-hours">Pazartesi – Cumartesi<br>09:00 – 18:00</span></div>
+      <div class="contact-row"><i class="fas fa-envelope"></i><a href="mailto:info@cztuning.com" class="js-email">info@cztuning.com</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 <em>CZ Tuning</em>. Tüm hakları saklıdır. | Pickup &amp; Oto Aksesuar Bursa
+  </div>
+</footer>
+
+<!-- ── Floating WhatsApp ─────────────────────────────────────── -->
+<a href="#" class="float-wa js-wa-link" target="_blank" title="WhatsApp ile iletişime geçin">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<div class="float-wa-tip">Sipariş &amp; Bilgi için WhatsApp</div>
+
+<!-- ── Cart notification ─────────────────────────────────────── -->
+<div id="cartNotif"></div>
+
+<!-- ── Cart Panel ────────────────────────────────────────────── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3><i class="fas fa-shopping-cart"></i> Sepetim</h3>
+    <button class="cart-close-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>Sepetiniz boş</p></div>
+  </div>
+  <div class="cart-foot" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span>TOPLAM</span>
+      <span class="amt" id="cartTotal">₺0</span>
+    </div>
+    <button class="checkout-main" onclick="checkout()"><i class="fas fa-credit-card"></i> ÖDEME YAP</button>
+    <button class="checkout-wa-btn" onclick="checkoutWA(window._waNumber)"><i class="fab fa-whatsapp"></i> WHATSAPP İLE SİPARİŞ VER</button>
+  </div>
+</div>
+
+<script src="/static/js/site.js"></script>
+</body>
+</html>

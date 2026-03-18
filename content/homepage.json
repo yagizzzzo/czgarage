@@ -1,0 +1,16 @@
+{
+  "heroTitle": "PICKUP & OTO AKSESUAR",
+  "heroSubtitle": "Bursa'nın Off-Road Merkezi",
+  "heroDesc": "En sert araziler için tasarlanmış, en güvenilir pickup aksesuarları Bursa'nın kalbinde sizi bekliyor. Profesyonel montaj ve uzman danışmanlık hizmetiyle CZ Tuning farkını yaşayın.",
+  "heroBtnText": "Ürünleri İncele",
+  "heroBg": "",
+  "features": [
+    { "icon": "fas fa-shipping-fast", "title": "Hızlı Kargo", "desc": "Tüm Türkiye'ye güvenli teslimat" },
+    { "icon": "fas fa-tools", "title": "Profesyonel Montaj", "desc": "Uzman ekibimizle yerinde montaj" },
+    { "icon": "fas fa-headset", "title": "7/24 Destek", "desc": "WhatsApp üzerinden anında yanıt" },
+    { "icon": "fas fa-shield-alt", "title": "Orijinal Ürün", "desc": "%100 orijinal ve garantili ürünler" },
+    { "icon": "fas fa-undo", "title": "Kolay İade", "desc": "14 gün içinde zahmetsiz iade" }
+  ],
+  "aboutTitle": "NEDEN CZ TUNING?",
+  "aboutText": "Bursa Küçüksanayi'nde faaliyet gösteren CZ Tuning olarak, pickup ve 4x4 araçlar için en kaliteli aksesuar ve tuning ürünlerini sunuyoruz. Yılların deneyimi ve uzman kadromuzla aracınızı hem daha güvenli hem de daha güçlü hale getiriyoruz."
+}

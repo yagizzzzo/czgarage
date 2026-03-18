@@ -1,0 +1,13 @@
+{
+  "name": "Ford Ranger Roll Bar",
+  "brand": "Black Horse",
+  "price": 4500,
+  "oldPrice": 5200,
+  "desc": "Ford Ranger 2019-2024 modelleri ile uyumlu, yüksek kalite çelik roll bar. Siyah mat kaplama.",
+  "image": "",
+  "category": "pickup",
+  "badge": "sale",
+  "compat": "Ford Ranger 2019-2024",
+  "active": true,
+  "order": 1
+}

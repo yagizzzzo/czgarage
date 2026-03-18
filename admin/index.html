@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CZ Tuning — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--y:#F5C518;--yd:#C9A000;--blk:#080808;--d1:#0F0F0F;--d2:#161616;--d3:#202020;--d4:#2A2A2A;--gr:#3C3C3C;--grl:#888;--wh:#EDE9E0;--grn:#25D366;--red:#C0392B;--or:#D95D00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--blk);color:var(--wh);font-family:'Rajdhani',sans-serif;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--d1)}::-webkit-scrollbar-thumb{background:var(--y)}
+a{text-decoration:none;color:inherit}button{cursor:pointer;font-family:inherit}input,textarea,select{font-family:'Rajdhani',sans-serif}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:var(--blk);z-index:9999;display:flex;align-items:center;justify-content:center}
+.login-box{background:var(--d2);border:2px solid var(--y);padding:48px 44px;width:100%;max-width:400px;text-align:center}
+.login-logo{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:6px;color:var(--y);margin-bottom:6px}
+.login-sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:5px;color:var(--grl);text-transform:uppercase;margin-bottom:36px}
+.login-box label{display:block;text-align:left;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;color:var(--y);margin-bottom:6px;text-transform:uppercase}
+.login-box input{width:100%;background:var(--d3);border:2px solid var(--gr);color:var(--wh);padding:12px 16px;font-size:15px;margin-bottom:18px;transition:border-color .2s}
+.login-box input:focus{outline:none;border-color:var(--y)}
+.login-btn{width:100%;background:var(--y);color:var(--blk);border:none;padding:14px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;transition:background .2s}
+.login-btn:hover{background:var(--yd)}
+.login-err{color:var(--red);font-size:13px;font-weight:600;margin-top:10px;display:none}
+.login-hint{color:var(--grl);font-size:12px;margin-top:16px;line-height:1.6}
+
+/* LAYOUT */
+#app{display:none;min-height:100vh}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:240px;background:var(--d1);border-right:2px solid var(--d3);display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.sidebar-logo{padding:24px 20px;border-bottom:2px solid var(--d3)}
+.sidebar-logo .brand{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:4px;color:var(--y);display:block}
+.sidebar-logo .sub{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:4px;color:var(--grl);text-transform:uppercase}
+.sidebar-section{padding:16px 0;border-bottom:1px solid var(--d3)}
+.sidebar-section-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;color:var(--grl);text-transform:uppercase;padding:0 20px 8px}
+.nav-link{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--grl);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;transition:all .2s;border-left:3px solid transparent;cursor:pointer}
+.nav-link i{width:16px;font-size:13px}
+.nav-link:hover{color:var(--wh);background:var(--d2)}
+.nav-link.active{color:var(--y);border-left-color:var(--y);background:rgba(245,197,24,.06)}
+.sidebar-footer{margin-top:auto;padding:16px 20px;border-top:1px solid var(--d3)}
+.sidebar-footer a,.logout-btn{display:flex;align-items:center;gap:8px;color:var(--grl);font-size:13px;font-weight:600;padding:8px 0;transition:color .2s;background:none;border:none;font-family:'Rajdhani',sans-serif;cursor:pointer;width:100%}
+.sidebar-footer a:hover,.logout-btn:hover{color:var(--y)}
+.main{margin-left:240px;padding:32px;min-height:100vh}
+.topbar-admin{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:var(--wh)}
+.page-title em{color:var(--y);font-style:normal}
+
+/* CARDS / STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:32px}
+.stat-card{background:var(--d2);border:1px solid var(--d3);border-left:4px solid var(--y);padding:20px}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--y);letter-spacing:2px;line-height:1}
+.stat-label{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;color:var(--grl);text-transform:uppercase;margin-top:4px}
+.panel{display:none}.panel.active{display:block}
+
+/* FORMS */
+.form-card{background:var(--d2);border:1px solid var(--d3);padding:28px;margin-bottom:20px}
+.form-card h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--y);margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--d3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:3px;color:var(--y);margin-bottom:6px;text-transform:uppercase}
+.hint{font-size:11px;color:var(--grl);margin-top:4px}
+.f-input{width:100%;background:var(--d3);border:2px solid var(--gr);color:var(--wh);padding:10px 14px;font-size:15px;transition:border-color .2s;border-radius:2px;font-family:'Rajdhani',sans-serif;font-weight:500}
+.f-input:focus{outline:none;border-color:var(--y)}
+.f-input option{background:var(--d3)}
+textarea.f-input{resize:vertical;min-height:80px}
+.btn{padding:10px 22px;border:none;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-y{background:var(--y);color:var(--blk)}.btn-y:hover{background:var(--yd)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#a93226}
+.btn-outline{background:transparent;border:2px solid var(--gr);color:var(--grl)}.btn-outline:hover{border-color:var(--y);color:var(--y)}
+.btn-grn{background:var(--grn);color:#fff}.btn-grn:hover{background:#1aab52}
+.btn-sm{padding:6px 14px;font-size:13px}
+
+/* TABLE */
+.table-wrap{background:var(--d2);border:1px solid var(--d3);overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--d3);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:3px;color:var(--y);padding:12px 16px;text-align:left;text-transform:uppercase;white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--d3);font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.td-img{width:52px;height:44px;object-fit:cover;background:var(--d3);display:block}
+.td-img-ph{width:52px;height:44px;background:var(--d3);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gr)}
+.badge{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10px;letter-spacing:2px;padding:2px 8px;text-transform:uppercase}
+.badge-y{background:var(--y);color:var(--blk)}.badge-red{background:var(--red);color:#fff}
+.badge-grn{background:var(--grn);color:#fff}.badge-or{background:var(--or);color:#fff}
+.badge-gray{background:var(--gr);color:var(--wh)}
+.actions{display:flex;gap:6px}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-bg.open{display:flex}
+.modal{background:var(--d2);border:2px solid var(--y);width:90%;max-width:640px;max-height:90vh;overflow-y:auto;border-radius:2px}
+.modal-head{background:var(--d3);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--y);position:sticky;top:0;z-index:1}
+.modal-head h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--y)}
+.modal-close{background:none;border:2px solid var(--gr);color:var(--wh);width:34px;height:34px;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{border-color:var(--y);color:var(--y)}
+.modal-body{padding:24px}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--y);color:var(--blk);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:1px;padding:12px 24px;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:var(--red);color:#fff}
+
+/* TOGGLE */
+.toggle-wrap{display:flex;align-items:center;gap:10px}
+.toggle{width:44px;height:24px;background:var(--gr);border-radius:12px;position:relative;cursor:pointer;transition:background .2s;border:none;flex-shrink:0}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s}
+.toggle.on{background:var(--y)}.toggle.on::after{transform:translateX(20px)}
+
+/* IMG PREVIEW */
+.img-preview{width:100%;max-height:160px;object-fit:cover;background:var(--d3);border:2px solid var(--gr);display:none;margin-top:8px}
+.img-preview.show{display:block}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:60px 20px;color:var(--grl)}
+.empty-state i{font-size:48px;margin-bottom:16px;display:block;color:var(--gr)}
+.empty-state p{font-size:16px;margin-bottom:20px}
+
+/* RESPONSIVE */
+@media(max-width:860px){.sidebar{width:200px}.main{margin-left:200px;padding:20px}.form-row{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .sidebar{position:fixed;transform:translateX(-100%);transition:transform .3s;z-index:200}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:16px}
+  .mob-toggle{display:flex!important}
+}
+.mob-toggle{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--y);color:var(--blk);border:none;width:40px;height:40px;font-size:16px;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">CZ TUNING</div>
+    <div class="login-sub">Yönetim Paneli</div>
+    <div class="form-group">
+      <label>Şifre</label>
+      <input type="password" id="pwInput" placeholder="Admin şifresi">
+    </div>
+    <button class="login-btn" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> GİRİŞ YAP</button>
+    <div class="login-err" id="loginErr">Hatalı şifre!</div>
+    <div class="login-hint">Varsayılan şifre: <strong style="color:var(--y)">cztuning2025</strong><br>Ayarlar bölümünden değiştirebilirsiniz.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <button class="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="brand">CZ TUNING</span>
+      <span class="sub">Admin Paneli</span>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Genel</div>
+      <div class="nav-link active" onclick="showPanel('dashboard')"><i class="fas fa-tachometer-alt"></i> Gösterge Paneli</div>
+      <div class="nav-link" onclick="showPanel('homepage')"><i class="fas fa-home"></i> Ana Sayfa</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">İçerik</div>
+      <div class="nav-link" onclick="showPanel('products')"><i class="fas fa-box"></i> Ürünler</div>
+      <div class="nav-link" onclick="showPanel('services')"><i class="fas fa-tools"></i> Hizmetler</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Ayarlar</div>
+      <div class="nav-link" onclick="showPanel('contact')"><i class="fas fa-phone"></i> İletişim</div>
+      <div class="nav-link" onclick="showPanel('seo')"><i class="fas fa-search"></i> SEO & Genel</div>
+      <div class="nav-link" onclick="showPanel('pwchange')"><i class="fas fa-lock"></i> Şifre & Yedek</div>
+    </div>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank"><i class="fas fa-external-link-alt"></i> Siteyi Görüntüle</a>
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="topbar-admin">
+        <div class="page-title">GÖSTERGE <em>PANELİ</em></div>
+        <a href="/" target="_blank" class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> Siteyi Gör</a>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="statProducts">0</div><div class="stat-label">Toplam Ürün</div></div>
+        <div class="stat-card"><div class="stat-num" id="statActive">0</div><div class="stat-label">Aktif Ürün</div></div>
+        <div class="stat-card"><div class="stat-num" id="statServices">0</div><div class="stat-label">Hizmet</div></div>
+        <div class="stat-card" style="border-left-color:var(--grn)"><div class="stat-num" style="color:var(--grn)">WA</div><div class="stat-label">WhatsApp Aktif</div></div>
+      </div>
+      <div class="form-card">
+        <h3><i class="fas fa-rocket"></i> Hızlı Erişim</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          <button class="btn btn-y" onclick="showPanel('products');setTimeout(openAddProduct,100)"><i class="fas fa-plus"></i> Yeni Ürün Ekle</button>
+          <button class="btn btn-outline" onclick="showPanel('contact')"><i class="fas fa-phone"></i> İletişim Düzenle</button>
+          <button class="btn btn-outline" onclick="showPanel('homepage')"><i class="fas fa-home"></i> Ana Sayfa Düzenle</button>
+          <button class="btn btn-grn" id="waTestBtn"><i class="fab fa-whatsapp"></i> WhatsApp Test</button>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3><i class="fas fa-info-circle"></i> Kullanım Kılavuzu</h3>
+        <div style="color:var(--grl);font-size:15px;line-height:2">
+          <p>1️⃣ <strong style="color:var(--wh)">Ürünler</strong> menüsünden yeni ürün ekleyin — ad, fiyat, görsel, kategori seçin.</p>
+          <p>2️⃣ <strong style="color:var(--wh)">Ana Sayfa</strong> menüsünden hero başlık ve açıklamayı değiştirin.</p>
+          <p>3️⃣ <strong style="color:var(--wh)">İletişim</strong> menüsünden WhatsApp ve telefon numarasını güncelleyin.</p>
+          <p>4️⃣ Tüm değişiklikler <strong style="color:var(--y)">anında siteye yansır</strong> — sayfa yenilemeniz yeterli.</p>
+          <p>5️⃣ <strong style="color:var(--wh)">Şifre & Yedek</strong> bölümünden verilerinizi yedekleyin.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOMEPAGE -->
+    <div class="panel" id="panel-homepage">
+      <div class="topbar-admin">
+        <div class="page-title">ANA SAYFA <em>İÇERİĞİ</em></div>
+        <button class="btn btn-y" onclick="saveHomepage()"><i class="fas fa-save"></i> Kaydet</button>
+      </div>
+      <div class="form-card">
+        <h3>Hero Bölümü</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Büyük Başlık (1. Satır)</label><input class="f-input" id="hp_t1" placeholder="PICKUP & OTO AKSESUAR"></div>
+          <div class="form-group"><label>Büyük Başlık (Sarı Satır)</label><input class="f-input" id="hp_t2" placeholder="BURSA'NIN MERKEZİ"></div>
+        </div>
+        <div class="form-group"><label>Alt Başlık</label><input class="f-input" id="hp_sub" placeholder="Bursa'nın Off-Road Merkezi"></div>
+        <div class="form-group"><label>Açıklama Metni</label><textarea class="f-input" id="hp_desc" rows="3"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Buton Yazısı</label><input class="f-input" id="hp_btn" placeholder="Ürünleri İncele"></div>
+          <div class="form-group"><label>Hero Arka Plan URL (isteğe bağlı)</label><input class="f-input" id="hp_bg" placeholder="https://...jpg"></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Hakkımızda Bölümü</h3>
+        <div class="form-group"><label>Başlık</label><input class="f-input" id="hp_abtitle" placeholder="NEDEN CZ TUNING?"></div>
+        <div class="form-group"><label>Açıklama</label><textarea class="f-input" id="hp_abtext" rows="4"></textarea></div>
+        <button class="btn btn-y" onclick="saveHomepage()"><i class="fas fa-save"></i> Kaydet</button>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="panel" id="panel-products">
+      <div class="topbar-admin">
+        <div class="page-title">ÜRÜN <em>YÖNETİMİ</em></div>
+        <button class="btn btn-y" onclick="openAddProduct()"><i class="fas fa-plus"></i> Yeni Ürün</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Görsel</th><th>Ürün Adı</th><th>Marka</th><th>Fiyat</th><th>Kategori</th><th>Etiket</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="productTableBody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="panel" id="panel-services">
+      <div class="topbar-admin">
+        <div class="page-title">HİZMET <em>YÖNETİMİ</em></div>
+        <button class="btn btn-y" onclick="openAddService()"><i class="fas fa-plus"></i> Yeni Hizmet</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>İkon</th><th>Hizmet Adı</th><th>Açıklama</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="serviceTableBody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="panel" id="panel-contact">
+      <div class="topbar-admin">
+        <div class="page-title">İLETİŞİM <em>BİLGİLERİ</em></div>
+        <button class="btn btn-y" onclick="saveContact()"><i class="fas fa-save"></i> Kaydet</button>
+      </div>
+      <div class="form-card">
+        <h3>Temel Bilgiler</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Telefon</label><input class="f-input" id="ct_ph" placeholder="05380681983"></div>
+          <div class="form-group"><label>WhatsApp (90 ile başlayacak)</label><input class="f-input" id="ct_wa" placeholder="905380681983"><div class="hint">Örnek: 905380681983</div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>E-Posta</label><input class="f-input" id="ct_em" placeholder="info@cztuning.com"></div>
+          <div class="form-group"><label>Adres</label><input class="f-input" id="ct_ad" placeholder="Küçüksanayi / Bursa"></div>
+        </div>
+        <div class="form-group"><label>Çalışma Saatleri</label><input class="f-input" id="ct_hr" placeholder="Pazartesi - Cumartesi 09:00 - 18:00"></div>
+      </div>
+      <div class="form-card">
+        <h3>Sosyal Medya</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Instagram URL</label><input class="f-input" id="ct_ig" placeholder="https://instagram.com/cztuning"></div>
+          <div class="form-group"><label>Facebook URL</label><input class="f-input" id="ct_fb" placeholder="https://facebook.com/cztuning"></div>
+        </div>
+        <div class="form-group"><label>YouTube URL</label><input class="f-input" id="ct_yt" placeholder="https://youtube.com/@cztuning"></div>
+        <button class="btn btn-y" onclick="saveContact()"><i class="fas fa-save"></i> Kaydet</button>
+      </div>
+    </div>
+
+    <!-- SEO -->
+    <div class="panel" id="panel-seo">
+      <div class="topbar-admin">
+        <div class="page-title">SEO & <em>GENEL</em></div>
+        <button class="btn btn-y" onclick="saveSeo()"><i class="fas fa-save"></i> Kaydet</button>
+      </div>
+      <div class="form-card">
+        <h3>SEO Ayarları</h3>
+        <div class="form-group"><label>Site Başlığı (tarayıcı sekmesi)</label><input class="f-input" id="seo_t"></div>
+        <div class="form-group"><label>Meta Açıklama (~155 karakter)</label><textarea class="f-input" id="seo_d" rows="3"></textarea></div>
+        <div class="form-group"><label>Footer Açıklama</label><textarea class="f-input" id="seo_f" rows="3"></textarea></div>
+        <div class="form-group"><label>Marka Kaydırıcısı (virgülle ayırın)</label><input class="f-input" id="seo_b" placeholder="ARB, BLACK HORSE, LUND, WESTIN"></div>
+        <button class="btn btn-y" onclick="saveSeo()"><i class="fas fa-save"></i> Kaydet</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="panel" id="panel-pwchange">
+      <div class="topbar-admin"><div class="page-title">ŞİFRE & <em>YEDEK</em></div></div>
+      <div class="form-card">
+        <h3>Admin Şifresini Değiştir</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Mevcut Şifre</label><input type="password" class="f-input" id="pw_cur"></div>
+          <div class="form-group"><label>Yeni Şifre (min 6 karakter)</label><input type="password" class="f-input" id="pw_new"></div>
+        </div>
+        <button class="btn btn-y" onclick="changePassword()"><i class="fas fa-lock"></i> Şifreyi Değiştir</button>
+      </div>
+      <div class="form-card">
+        <h3>Veri Yönetimi</h3>
+        <p style="color:var(--grl);font-size:14px;margin-bottom:16px;line-height:1.7">Tüm içerik tarayıcının LocalStorage'ında saklanır. Dışa aktararak yedekleyin, içe aktararak geri yükleyin.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-outline" onclick="exportData()"><i class="fas fa-download"></i> Dışa Aktar (Yedek)</button>
+          <label class="btn btn-outline" style="cursor:pointer"><i class="fas fa-upload"></i> İçe Aktar<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
+          <button class="btn btn-red" onclick="resetAll()"><i class="fas fa-trash"></i> Tümünü Sıfırla</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-bg" id="productModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="pModalTitle">YENİ ÜRÜN</h3><button class="modal-close" onclick="closeModal('productModal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="p_id">
+      <div class="form-row">
+        <div class="form-group"><label>Ürün Adı *</label><input class="f-input" id="p_name" placeholder="Örn: Ford Ranger Roll Bar"></div>
+        <div class="form-group"><label>Marka</label><input class="f-input" id="p_brand" placeholder="Örn: ARB"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Fiyat (₺) *</label><input type="number" class="f-input" id="p_price" min="0"></div>
+        <div class="form-group"><label>Eski Fiyat (₺) — İndirim için</label><input type="number" class="f-input" id="p_oldp" min="0" placeholder="Boş bırakın"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Kategori</label>
+          <select class="f-input" id="p_cat">
+            <option value="pickup">Pickup Aksesuarları</option><option value="offroad">Off-Road</option>
+            <option value="protection">Koruma Demirleri</option><option value="lighting">LED & Aydınlatma</option>
+            <option value="wheels">Jant & Lastik</option><option value="recovery">Vinç & Kurtarma</option>
+            <option value="exterior">Dış Aksesuar</option><option value="interior">İç Aksesuar</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Etiket</label>
+          <select class="f-input" id="p_badge">
+            <option value="">Etiket Yok</option><option value="new">YENİ</option>
+            <option value="sale">İNDİRİM</option><option value="bestseller">ÇOK SATAN</option><option value="featured">ÖZEL</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Araç Uyumluluğu</label><input class="f-input" id="p_compat" placeholder="Örn: Ford Ranger 2019-2024"></div>
+      <div class="form-group">
+        <label>Ürün Görseli URL</label>
+        <input class="f-input" id="p_img" placeholder="https://..." oninput="prevImg()">
+        <div class="hint">Görseli imgbb.com'a yükleyip linkini yapıştırın.</div>
+        <img id="p_prev" class="img-preview" alt="Önizleme">
+      </div>
+      <div class="form-group"><label>Açıklama</label><textarea class="f-input" id="p_desc" rows="3"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Sıra (küçük = önce)</label><input type="number" class="f-input" id="p_order" value="0" min="0"></div>
+        <div class="form-group"><label>Durum</label>
+          <div class="toggle-wrap" style="margin-top:8px">
+            <button class="toggle on" id="p_tog" onclick="this.classList.toggle('on');updateTogLabel(this,'p_togl')"></button>
+            <span id="p_togl">Aktif — Sitede görünür</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-y" style="flex:1" onclick="saveProduct()"><i class="fas fa-save"></i> Kaydet</button>
+        <button class="btn btn-outline" onclick="closeModal('productModal')">İptal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-bg" id="serviceModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="sModalTitle">YENİ HİZMET</h3><button class="modal-close" onclick="closeModal('serviceModal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="s_id">
+      <div class="form-group"><label>Hizmet Adı *</label><input class="f-input" id="s_name"></div>
+      <div class="form-group">
+        <label>İkon (FontAwesome class)</label>
+        <input class="f-input" id="s_icon" placeholder="fas fa-tools">
+        <div class="hint">Örnekler: fas fa-tools · fas fa-truck · fas fa-star · fas fa-wrench · fas fa-comments · fas fa-shield-alt</div>
+      </div>
+      <div class="form-group"><label>Açıklama</label><textarea class="f-input" id="s_desc" rows="4"></textarea></div>
+      <div class="form-group"><label>Durum</label>
+        <div class="toggle-wrap" style="margin-top:8px">
+          <button class="toggle on" id="s_tog" onclick="this.classList.toggle('on');updateTogLabel(this,'s_togl')"></button>
+          <span id="s_togl">Aktif — Sitede görünür</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-y" style="flex:1" onclick="saveService()"><i class="fas fa-save"></i> Kaydet</button>
+        <button class="btn btn-outline" onclick="closeModal('serviceModal')">İptal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const KEYS={auth:'cz_pw',products:'cz_products',services:'cz_services',homepage:'cz_homepage',contact:'cz_contact',seo:'cz_seo'};
+const DEF={
+  password:'cztuning2025',
+  products:[
+    {id:'p1',name:'Ford Ranger Roll Bar',brand:'Black Horse',price:4500,oldPrice:5200,desc:'Ford Ranger 2019-2024 ile uyumlu çelik roll bar. Siyah mat kaplama.',image:'',category:'pickup',badge:'sale',compat:'Ford Ranger 2019-2024',active:true,order:1},
+    {id:'p2',name:'Toyota Hilux Ön Koruma Demiri',brand:'ARB',price:7800,oldPrice:null,desc:'Toyota Hilux için ön koruma demiri. Çekme bağlantısı dahil.',image:'',category:'protection',badge:'featured',compat:'Toyota Hilux 2016-2024',active:true,order:2},
+    {id:'p3',name:'50" LED Bar Çift Sıra',brand:'KC HiLiTES',price:2200,oldPrice:null,desc:'288W çift sıra LED bar. IP68, 6000K. Montaj kiti dahil.',image:'',category:'lighting',badge:'new',compat:'Evrensel',active:true,order:3},
+    {id:'p4',name:'Mitsubishi L200 Yan Basamak',brand:'Westin',price:3100,oldPrice:3500,desc:'Alüminyum profil yan basamak, kauçuk pedli.',image:'',category:'pickup',badge:'sale',compat:'Mitsubishi L200 2015-2024',active:true,order:4},
+  ],
+  services:[
+    {id:'s1',name:'Profesyonel Montaj',icon:'fas fa-tools',desc:'Tüm ürünlerimiz için yerinde profesyonel montaj hizmeti.',active:true},
+    {id:'s2',name:'Araç Danışmanlığı',icon:'fas fa-comments',desc:'Aracınıza en uygun aksesuar için ücretsiz uzman danışmanlık.',active:true},
+    {id:'s3',name:'Özel Sipariş',icon:'fas fa-star',desc:'Listede olmayan ürünleri özel olarak temin ediyoruz.',active:true},
+  ],
+  homepage:{heroTitle1:'PICKUP & OTO AKSESUAR',heroTitle2:'BURSA\'NIN OFF-ROAD MERKEZİ',heroSubtitle:'Bursa\'nın Off-Road Merkezi',heroDesc:'En sert araziler için tasarlanmış pickup aksesuarları Bursa\'nın kalbinde sizi bekliyor.',heroBtnText:'Ürünleri İncele',heroBg:'',aboutTitle:'NEDEN CZ TUNING?',aboutText:'Bursa Küçüksanayi\'nde faaliyet gösteren CZ Tuning olarak, pickup ve 4x4 araçlar için en kaliteli aksesuar ve tuning ürünlerini sunuyoruz.'},
+  contact:{phone:'05380681983',whatsapp:'905380681983',email:'info@cztuning.com',address:'Küçüksanayi / Bursa',hours:'Pazartesi - Cumartesi 09:00 - 18:00',instagram:'',facebook:'',youtube:''},
+  seo:{siteTitle:'CZ Tuning - Pickup & Oto Aksesuar Bursa',metaDesc:'Bursa Küçüksanayi\'nde pickup ve 4x4 aksesuar mağazası.',footerText:'Pickup, SUV ve 4x4 araçlar için profesyonel aksesuar çözümleri.',brands:'ARB, BLACK HORSE, LUND, WESTIN, GO RHINO, RUGGED RIDGE, WARN, SMITTYBILT'},
+};
+
+function gd(k){const r=localStorage.getItem(KEYS[k]);if(!r)return JSON.parse(JSON.stringify(DEF[k]||{}));try{return JSON.parse(r)}catch{return JSON.parse(JSON.stringify(DEF[k]||{}))}}
+function sd(k,v){localStorage.setItem(KEYS[k],JSON.stringify(v))}
+function getPw(){return localStorage.getItem(KEYS.auth)||DEF.password}
+
+function toast(msg,type='ok'){const e=document.getElementById('toast');e.textContent=msg;e.className='show'+(type==='err'?' err':'');setTimeout(()=>e.className='',3000)}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function updateTogLabel(btn,lid){document.getElementById(lid).textContent=btn.classList.contains('on')?'Aktif — Sitede görünür':'Pasif — Sitede görünmez'}
+function setTog(id,val){const b=document.getElementById(id);if(!b)return;val?b.classList.add('on'):b.classList.remove('on');updateTogLabel(b,id.replace('_tog','_togl'))}
+function prevImg(){const i=document.getElementById('p_img'),p=document.getElementById('p_prev');if(i.value){p.src=i.value;p.classList.add('show');p.onerror=()=>p.classList.remove('show')}else p.classList.remove('show')}
+
+/* AUTH */
+function doLogin(){
+  if(document.getElementById('pwInput').value===getPw()){
+    sessionStorage.setItem('cz_auth','1');
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('app').style.display='block';
+    initApp();
+  }else{const e=document.getElementById('loginErr');e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
+}
+function logout(){sessionStorage.removeItem('cz_auth');location.reload()}
+function changePassword(){
+  const c=document.getElementById('pw_cur').value,n=document.getElementById('pw_new').value;
+  if(c!==getPw()){toast('Mevcut şifre yanlış!','err');return}
+  if(n.length<6){toast('En az 6 karakter!','err');return}
+  localStorage.setItem(KEYS.auth,n);toast('Şifre değiştirildi ✓');
+  document.getElementById('pw_cur').value='';document.getElementById('pw_new').value='';
+}
+
+/* NAV */
+function showPanel(n){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>{if((l.getAttribute('onclick')||'').includes("'"+n+"'"))l.classList.add('active')});
+  if(n==='homepage')loadHPForm();
+  if(n==='contact')loadCTForm();
+  if(n==='seo')loadSeoForm();
+  if(n==='products')renderProducts();
+  if(n==='services')renderServices();
+  if(n==='dashboard')updateStats();
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+/* STATS */
+function updateStats(){
+  const p=gd('products'),s=gd('services');
+  document.getElementById('statProducts').textContent=p.length;
+  document.getElementById('statActive').textContent=p.filter(x=>x.active!==false).length;
+  document.getElementById('statServices').textContent=s.filter(x=>x.active!==false).length;
+}
+
+/* HOMEPAGE */
+function loadHPForm(){
+  const d=gd('homepage');
+  document.getElementById('hp_t1').value=d.heroTitle1||'';
+  document.getElementById('hp_t2').value=d.heroTitle2||'';
+  document.getElementById('hp_sub').value=d.heroSubtitle||'';
+  document.getElementById('hp_desc').value=d.heroDesc||'';
+  document.getElementById('hp_btn').value=d.heroBtnText||'';
+  document.getElementById('hp_bg').value=d.heroBg||'';
+  document.getElementById('hp_abtitle').value=d.aboutTitle||'';
+  document.getElementById('hp_abtext').value=d.aboutText||'';
+}
+function saveHomepage(){
+  sd('homepage',{heroTitle1:document.getElementById('hp_t1').value,heroTitle2:document.getElementById('hp_t2').value,heroSubtitle:document.getElementById('hp_sub').value,heroDesc:document.getElementById('hp_desc').value,heroBtnText:document.getElementById('hp_btn').value,heroBg:document.getElementById('hp_bg').value,aboutTitle:document.getElementById('hp_abtitle').value,aboutText:document.getElementById('hp_abtext').value});
+  toast('Ana sayfa kaydedildi ✓');
+}
+
+/* PRODUCTS */
+const CLABELS={pickup:'Pickup',offroad:'Off-Road',protection:'Koruma',lighting:'LED',wheels:'Jant',recovery:'Vinç',exterior:'Dış',interior:'İç'};
+const BADGES={new:"<span class='badge badge-or'>YENİ</span>",sale:"<span class='badge badge-red'>İNDİRİM</span>",bestseller:"<span class='badge badge-grn'>ÇOK SATAN</span>",featured:"<span class='badge badge-y'>ÖZEL</span>"};
+
+function renderProducts(){
+  const products=gd('products');
+  const tb=document.getElementById('productTableBody');
+  if(!products.length){tb.innerHTML=`<tr><td colspan="8"><div class="empty-state"><i class="fas fa-box-open"></i><p>Henüz ürün yok</p><button class="btn btn-y btn-sm" onclick="openAddProduct()"><i class="fas fa-plus"></i> İlk Ürünü Ekle</button></div></td></tr>`;return}
+  tb.innerHTML=products.map(p=>`<tr>
+    <td>${p.image?`<img src="${p.image}" class="td-img" onerror="this.style.display='none'">`:`<div class="td-img-ph"><i class="fas fa-car"></i></div>`}</td>
+    <td><strong>${p.name}</strong>${p.compat?`<br><small style="color:var(--grl)">${p.compat}</small>`:''}</td>
+    <td>${p.brand||'—'}</td>
+    <td style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--y)">
+      ${p.oldPrice?`<span style="text-decoration:line-through;color:var(--grl);font-size:12px;font-family:'Rajdhani',sans-serif;display:block">₺${Number(p.oldPrice).toLocaleString('tr')}</span>`:''}
+      ₺${Number(p.price).toLocaleString('tr')}</td>
+    <td><span class="badge badge-gray">${CLABELS[p.category]||p.category||'—'}</span></td>
+    <td>${p.badge?BADGES[p.badge]||p.badge:'—'}</td>
+    <td>${p.active!==false?"<span class='badge badge-grn'>AKTİF</span>":"<span class='badge badge-gray'>PASİF</span>"}</td>
+    <td><div class="actions">
+      <button class="btn btn-outline btn-sm" onclick="editProduct('${p.id}')"><i class="fas fa-edit"></i></button>
+      <button class="btn btn-red btn-sm" onclick="deleteProduct('${p.id}')"><i class="fas fa-trash"></i></button>
+    </div></td>
+  </tr>`).join('');
+}
+function openAddProduct(){
+  document.getElementById('pModalTitle').textContent='YENİ ÜRÜN EKLE';
+  ['p_id','p_name','p_brand','p_price','p_oldp','p_compat','p_img','p_desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('p_cat').value='pickup';
+  document.getElementById('p_badge').value='';
+  document.getElementById('p_order').value='0';
+  document.getElementById('p_prev').classList.remove('show');
+  setTog('p_tog',true);
+  openModal('productModal');
+}
+function editProduct(id){
+  const p=gd('products').find(x=>x.id===id);if(!p)return;
+  document.getElementById('pModalTitle').textContent='ÜRÜN DÜZENLE';
+  document.getElementById('p_id').value=p.id;
+  document.getElementById('p_name').value=p.name||'';
+  document.getElementById('p_brand').value=p.brand||'';
+  document.getElementById('p_price').value=p.price||'';
+  document.getElementById('p_oldp').value=p.oldPrice||'';
+  document.getElementById('p_cat').value=p.category||'pickup';
+  document.getElementById('p_badge').value=p.badge||'';
+  document.getElementById('p_compat').value=p.compat||'';
+  document.getElementById('p_img').value=p.image||'';
+  document.getElementById('p_desc').value=p.desc||'';
+  document.getElementById('p_order').value=p.order||0;
+  setTog('p_tog',p.active!==false);
+  if(p.image){const pr=document.getElementById('p_prev');pr.src=p.image;pr.classList.add('show')}else document.getElementById('p_prev').classList.remove('show');
+  openModal('productModal');
+}
+function saveProduct(){
+  const name=document.getElementById('p_name').value.trim();
+  const price=parseFloat(document.getElementById('p_price').value);
+  if(!name){toast('Ürün adı zorunlu!','err');return}
+  if(!price||price<=0){toast('Geçerli fiyat girin!','err');return}
+  const products=gd('products');
+  const id=document.getElementById('p_id').value;
+  const op=parseFloat(document.getElementById('p_oldp').value)||null;
+  const obj={id:id||'p'+Date.now(),name,brand:document.getElementById('p_brand').value.trim(),price,oldPrice:op>0?op:null,category:document.getElementById('p_cat').value,badge:document.getElementById('p_badge').value,compat:document.getElementById('p_compat').value.trim(),image:document.getElementById('p_img').value.trim(),desc:document.getElementById('p_desc').value.trim(),order:parseInt(document.getElementById('p_order').value)||0,active:document.getElementById('p_tog').classList.contains('on')};
+  if(id){const i=products.findIndex(x=>x.id===id);if(i>=0)products[i]=obj;else products.push(obj)}else products.push(obj);
+  sd('products',products);renderProducts();updateStats();closeModal('productModal');toast(id?'Ürün güncellendi ✓':'Ürün eklendi ✓');
+}
+function deleteProduct(id){
+  if(!confirm('Bu ürünü silmek istediğinize emin misiniz?'))return;
+  sd('products',gd('products').filter(p=>p.id!==id));renderProducts();updateStats();toast('Ürün silindi');
+}
+
+/* SERVICES */
+function renderServices(){
+  const sv=gd('services');
+  const tb=document.getElementById('serviceTableBody');
+  if(!sv.length){tb.innerHTML=`<tr><td colspan="5"><div class="empty-state"><i class="fas fa-tools"></i><p>Henüz hizmet yok</p><button class="btn btn-y btn-sm" onclick="openAddService()"><i class="fas fa-plus"></i> Ekle</button></div></td></tr>`;return}
+  tb.innerHTML=sv.map(s=>`<tr>
+    <td><i class="${s.icon||'fas fa-tools'}" style="color:var(--y);font-size:20px"></i></td>
+    <td><strong>${s.name}</strong></td>
+    <td style="max-width:280px;color:var(--grl);font-size:13px">${s.desc||'—'}</td>
+    <td>${s.active!==false?"<span class='badge badge-grn'>AKTİF</span>":"<span class='badge badge-gray'>PASİF</span>"}</td>
+    <td><div class="actions"><button class="btn btn-outline btn-sm" onclick="editService('${s.id}')"><i class="fas fa-edit"></i></button><button class="btn btn-red btn-sm" onclick="deleteService('${s.id}')"><i class="fas fa-trash"></i></button></div></td>
+  </tr>`).join('');
+}
+function openAddService(){
+  document.getElementById('sModalTitle').textContent='YENİ HİZMET';
+  document.getElementById('s_id').value='';
+  document.getElementById('s_name').value='';
+  document.getElementById('s_icon').value='fas fa-tools';
+  document.getElementById('s_desc').value='';
+  setTog('s_tog',true);openModal('serviceModal');
+}
+function editService(id){
+  const s=gd('services').find(x=>x.id===id);if(!s)return;
+  document.getElementById('sModalTitle').textContent='HİZMET DÜZENLE';
+  document.getElementById('s_id').value=s.id;
+  document.getElementById('s_name').value=s.name||'';
+  document.getElementById('s_icon').value=s.icon||'fas fa-tools';
+  document.getElementById('s_desc').value=s.desc||'';
+  setTog('s_tog',s.active!==false);openModal('serviceModal');
+}
+function saveService(){
+  const name=document.getElementById('s_name').value.trim();
+  if(!name){toast('Hizmet adı zorunlu!','err');return}
+  const sv=gd('services');const id=document.getElementById('s_id').value;
+  const obj={id:id||'s'+Date.now(),name,icon:document.getElementById('s_icon').value.trim()||'fas fa-tools',desc:document.getElementById('s_desc').value.trim(),active:document.getElementById('s_tog').classList.contains('on')};
+  if(id){const i=sv.findIndex(x=>x.id===id);if(i>=0)sv[i]=obj;else sv.push(obj)}else sv.push(obj);
+  sd('services',sv);renderServices();updateStats();closeModal('serviceModal');toast(id?'Hizmet güncellendi ✓':'Hizmet eklendi ✓');
+}
+function deleteService(id){
+  if(!confirm('Bu hizmeti silmek istediğinize emin misiniz?'))return;
+  sd('services',gd('services').filter(s=>s.id!==id));renderServices();updateStats();toast('Hizmet silindi');
+}
+
+/* CONTACT */
+function loadCTForm(){
+  const d=gd('contact');
+  document.getElementById('ct_ph').value=d.phone||'';
+  document.getElementById('ct_wa').value=d.whatsapp||'';
+  document.getElementById('ct_em').value=d.email||'';
+  document.getElementById('ct_ad').value=d.address||'';
+  document.getElementById('ct_hr').value=d.hours||'';
+  document.getElementById('ct_ig').value=d.instagram||'';
+  document.getElementById('ct_fb').value=d.facebook||'';
+  document.getElementById('ct_yt').value=d.youtube||'';
+}
+function saveContact(){
+  sd('contact',{phone:document.getElementById('ct_ph').value.trim(),whatsapp:document.getElementById('ct_wa').value.trim(),email:document.getElementById('ct_em').value.trim(),address:document.getElementById('ct_ad').value.trim(),hours:document.getElementById('ct_hr').value.trim(),instagram:document.getElementById('ct_ig').value.trim(),facebook:document.getElementById('ct_fb').value.trim(),youtube:document.getElementById('ct_yt').value.trim()});
+  toast('İletişim bilgileri kaydedildi ✓');
+}
+
+/* SEO */
+function loadSeoForm(){
+  const d=gd('seo');
+  document.getElementById('seo_t').value=d.siteTitle||'';
+  document.getElementById('seo_d').value=d.metaDesc||'';
+  document.getElementById('seo_f').value=d.footerText||'';
+  document.getElementById('seo_b').value=Array.isArray(d.brands)?d.brands.join(', '):(d.brands||'');
+}
+function saveSeo(){
+  const brands=document.getElementById('seo_b').value.split(',').map(b=>b.trim()).filter(Boolean);
+  sd('seo',{siteTitle:document.getElementById('seo_t').value.trim(),metaDesc:document.getElementById('seo_d').value.trim(),footerText:document.getElementById('seo_f').value.trim(),brands});
+  toast('SEO ayarları kaydedildi ✓');
+}
+
+/* DATA */
+function exportData(){
+  const all={};Object.keys(KEYS).forEach(k=>{all[k]=gd(k)});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(all,null,2)],{type:'application/json'}));
+  a.download='cztuning-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  toast('Yedek indirildi ✓');
+}
+function importData(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{try{const all=JSON.parse(e.target.result);Object.keys(KEYS).forEach(k=>{if(all[k]!==undefined)sd(k,all[k])});toast('Veriler içe aktarıldı ✓');initApp()}catch{toast('Geçersiz dosya!','err')}};
+  r.readAsText(f);
+}
+function resetAll(){
+  if(!confirm('TÜM VERİLER SİLİNECEK! Emin misiniz?'))return;
+  if(!confirm('Son kez soruyorum — gerçekten sıfırlamak istiyor musunuz?'))return;
+  Object.values(KEYS).forEach(k=>localStorage.removeItem(k));
+  toast('Sıfırlandı...');setTimeout(()=>location.reload(),1500);
+}
+
+/* INIT */
+function initApp(){
+  updateStats();loadHPForm();loadCTForm();loadSeoForm();
+  renderProducts();renderServices();
+  // WA test button
+  document.getElementById('waTestBtn').onclick=()=>{
+    const wa=gd('contact').whatsapp||'905380681983';
+    window.open('https://wa.me/'+wa,'_blank');
+  };
+}
+
+// Auto login check
+if(sessionStorage.getItem('cz_auth')==='1'){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').style.display='block';
+  initApp();
+}
+document.getElementById('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+</script>
+</body>
+</html>

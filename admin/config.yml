@@ -1,0 +1,113 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "static/images"
+public_folder: "/static/images"
+
+locale: "tr"
+
+collections:
+  # ── Ana Sayfa ──────────────────────────────────────────────
+  - name: "homepage"
+    label: "🏠 Ana Sayfa"
+    files:
+      - name: "homepage"
+        label: "Ana Sayfa İçeriği"
+        file: "content/homepage.json"
+        fields:
+          - { label: "Hero Başlık (Büyük)", name: "heroTitle", widget: "string", default: "PICKUP & OTO AKSESUAR" }
+          - { label: "Hero Alt Başlık", name: "heroSubtitle", widget: "string", default: "Bursa'nın Off-Road Merkezi" }
+          - { label: "Hero Açıklama", name: "heroDesc", widget: "text", default: "En sert araziler için tasarlanmış, en güvenilir pickup aksesuarları Bursa'nın kalbinde sizi bekliyor." }
+          - { label: "Hero Buton Yazısı", name: "heroBtnText", widget: "string", default: "Ürünleri İncele" }
+          - { label: "Hero Arka Plan Görseli URL", name: "heroBg", widget: "string", required: false }
+          - label: "Özellik Kutuları"
+            name: "features"
+            widget: "list"
+            fields:
+              - { label: "İkon (FontAwesome class)", name: "icon", widget: "string" }
+              - { label: "Başlık", name: "title", widget: "string" }
+              - { label: "Açıklama", name: "desc", widget: "string" }
+          - { label: "Hakkımızda Başlık", name: "aboutTitle", widget: "string", default: "NEDEN CZ TUNING?" }
+          - { label: "Hakkımızda Açıklama", name: "aboutText", widget: "text" }
+
+  # ── Ürünler ────────────────────────────────────────────────
+  - name: "products"
+    label: "📦 Ürünler"
+    folder: "content/products"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "name"
+    fields:
+      - { label: "Ürün Adı *", name: "name", widget: "string" }
+      - { label: "Marka", name: "brand", widget: "string", required: false }
+      - { label: "Fiyat (₺) *", name: "price", widget: "number", value_type: "int" }
+      - { label: "Eski Fiyat (₺)", name: "oldPrice", widget: "number", value_type: "int", required: false }
+      - { label: "Açıklama", name: "desc", widget: "text", required: false }
+      - { label: "Ürün Görseli", name: "image", widget: "image", required: false }
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Pickup Aksesuarları", value: "pickup" }
+          - { label: "Off-Road", value: "offroad" }
+          - { label: "Koruma Demirleri", value: "protection" }
+          - { label: "LED & Aydınlatma", value: "lighting" }
+          - { label: "Jant & Lastik", value: "wheels" }
+          - { label: "Vinç & Kurtarma", value: "recovery" }
+          - { label: "Dış Aksesuar", value: "exterior" }
+          - { label: "İç Aksesuar", value: "interior" }
+      - label: "Etiket"
+        name: "badge"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Yok", value: "" }
+          - { label: "YENİ", value: "new" }
+          - { label: "İNDİRİM", value: "sale" }
+          - { label: "ÇOK SATAN", value: "bestseller" }
+          - { label: "ÖZEL", value: "featured" }
+      - { label: "Araç Uyumluluğu", name: "compat", widget: "string", required: false }
+      - { label: "Aktif mi?", name: "active", widget: "boolean", default: true }
+      - { label: "Sıra", name: "order", widget: "number", default: 0, required: false }
+
+  # ── Hizmetler ──────────────────────────────────────────────
+  - name: "services"
+    label: "🔧 Hizmetler"
+    folder: "content/services"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "title"
+    fields:
+      - { label: "Hizmet Adı *", name: "title", widget: "string" }
+      - { label: "Açıklama", name: "desc", widget: "text" }
+      - { label: "İkon (FontAwesome)", name: "icon", widget: "string", default: "fas fa-tools" }
+      - { label: "Aktif mi?", name: "active", widget: "boolean", default: true }
+
+  # ── İletişim & Site Ayarları ───────────────────────────────
+  - name: "settings"
+    label: "⚙️ Site Ayarları"
+    files:
+      - name: "contact"
+        label: "📞 İletişim Bilgileri"
+        file: "content/contact.json"
+        fields:
+          - { label: "Telefon", name: "phone", widget: "string", default: "05380681983" }
+          - { label: "WhatsApp Numarası (başında 90)", name: "whatsapp", widget: "string", default: "905380681983" }
+          - { label: "E-Posta", name: "email", widget: "string", required: false }
+          - { label: "Adres", name: "address", widget: "string", default: "Küçüksanayi / Bursa" }
+          - { label: "Çalışma Saatleri", name: "hours", widget: "string", default: "Pazartesi - Cumartesi 09:00 - 18:00" }
+          - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+          - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+          - { label: "YouTube URL", name: "youtube", widget: "string", required: false }
+      - name: "seo"
+        label: "🔍 SEO & Genel"
+        file: "content/seo.json"
+        fields:
+          - { label: "Site Başlığı", name: "siteTitle", widget: "string", default: "CZ Tuning - Pickup & Oto Aksesuar Bursa" }
+          - { label: "Meta Açıklama", name: "metaDesc", widget: "text" }
+          - { label: "Footer Yazısı", name: "footerText", widget: "text" }
+          - label: "Marka Listesi (Slider)"
+            name: "brands"
+            widget: "list"
+            field: { label: "Marka", name: "brand", widget: "string" }
