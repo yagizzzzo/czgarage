@@ -1,0 +1,13 @@
+{
+  "name": "Mitsubishi L200 Yan Basamak",
+  "brand": "Westin",
+  "price": 3100,
+  "oldPrice": 3500,
+  "desc": "Alüminyum profil yan basamak, kauçuk pedli, kolay montaj. Siyah kaplama.",
+  "image": "",
+  "category": "pickup",
+  "badge": "sale",
+  "compat": "Mitsubishi L200 2015-2024",
+  "active": true,
+  "order": 4
+}
